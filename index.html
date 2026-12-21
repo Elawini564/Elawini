@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELAWINI | Adults Only</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{height:75px;background:#111;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:3px solid #d00025;position:sticky;top:0;z-index:10}
+.logo img{max-height:48px;max-width:140px;object-fit:contain}
+.logo-fallback{font-size:24px;font-weight:bold;color:#e00027;letter-spacing:2px}
+.online{font-size:12px;text-align:center;color:#ddd}
+.dot{display:inline-block;width:9px;height:9px;background:#20d66b;border-radius:50%;margin-right:5px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.menuBtn{font-size:27px;color:white;background:none;border:0;cursor:pointer}
+nav{display:none;flex-direction:column;align-items:stretch;background:#171717;padding:12px;text-align:center;position:sticky;top:75px;z-index:9;border-bottom:1px solid #333}
+nav button{width:100%;max-width:320px;margin:5px auto;background:#282828;color:white;border:1px solid #555;padding:11px 15px;border-radius:5px;cursor:pointer}
+nav button:hover{background:#d00025}
+main{max-width:1150px;margin:auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+h1,h2,h3{color:#f21b40}
+.advert{height:376px;background:#fff;border:1px solid #ddd;border-radius:15px;overflow:hidden;position:relative;margin-bottom:15px}
+.advert img{width:100%;height:100%;object-fit:cover;display:none;position:absolute;inset:0}
+.advert img.show{display:block}
+.advertLabel{position:absolute;top:15px;left:15px;z-index:3;background:#d00025;color:white;border:0;border-radius:4px;padding:7px 12px;font-size:14px;font-weight:bold}
+.advertControls{position:absolute;bottom:13px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:4}
+.advertControls button{width:43px;height:43px;border-radius:50%;background:#fff;color:#d00025;border:1px solid #eee;box-shadow:0 2px 8px #0002;font-size:20px;cursor:pointer}
+.galleryButtons{display:flex;justify-content:center;gap:10px;margin:15px 0 22px}
+.galleryButtons button{background:#d00025;color:white;border:0;border-radius:25px;padding:9px 20px;font-size:13px;font-weight:bold;cursor:pointer}
+.homeGalleryTitle{color:#f21b40;font-size:20px;margin:20px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.media{background:#181818;border:1px solid #444;border-radius:7px;overflow:hidden;cursor:pointer}
+.media img,.media video{width:100%;height:155px;object-fit:cover;display:block;background:#080808}
+.media .preview{height:155px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(145deg,#292929,#080808);color:#ff2448;font-size:40px}
+.media .preview small{font-size:11px;color:#bbb;margin-top:8px}
+.media p{margin:0;padding:9px;text-align:center;font-size:12px;overflow-wrap:anywhere}
+.card{background:#171717;border:1px solid #444;padding:17px;border-radius:8px;margin:14px 0}
+label{display:block;color:#ddd;font-size:13px;margin-top:10px}
+input,select{width:100%;padding:12px;margin:7px 0;background:#242424;color:white;border:1px solid #555;border-radius:5px}
+.action{background:#d00025;color:white;border:0;border-radius:5px;padding:12px 17px;font-weight:bold;cursor:pointer;margin:5px}
+.secondary{background:#333;color:white;border:1px solid #666;border-radius:5px;padding:12px 17px;cursor:pointer;margin:5px}
+footer{background:#141414;text-align:center;padding:25px;margin-top:30px;color:#aaa;border-top:3px solid #d00025}
+.social{display:inline-block;background:#292929;color:#fff;text-decoration:none;padding:10px 13px;margin:5px;border-radius:5px}
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:100;align-items:center;justify-content:center;padding:15px;overflow:auto}
+.modal.show{display:flex}
+.modalBox{width:100%;max-width:470px;background:#171717;border:2px solid #d00025;border-radius:10px;padding:22px;text-align:center;max-height:92vh;overflow:auto}
+.modalBox h2{margin-top:0}
+.ageLogo{margin:0 auto 14px}
+.ageLogo img{display:block;max-width:150px;max-height:75px;width:auto;height:auto;object-fit:contain;margin:0 auto}
+.backButton{display:inline-block;margin:0 0 12px}
+.modalBox p{line-height:1.5}
+.error{color:#ff506b}
+.success{color:#36d77b}
+.small{font-size:11px;color:#aaa}
+#ageGate{z-index:200}
+#ticketPopup{z-index:150}
+#messageModal{z-index:250}
+.adminScroll{max-height:650px;overflow:auto}
+.slotTable{width:100%;border-collapse:collapse;font-size:12px;min-width:1050px}
+.slotTable th,.slotTable td{border:1px solid #444;padding:8px;text-align:left}
+.slotTable th{background:#30000b;position:sticky;top:0;z-index:2}
+.slotTable tr:nth-child(even){background:#202020}
+.slotTable input,.slotTable select{min-width:110px;padding:8px;margin:2px}
+.adminSearch{max-width:400px}
+.slotNumber{font-weight:bold;color:#ff2448}
+.slotSave{background:#d00025;color:white;border:0;border-radius:4px;padding:8px 12px;cursor:pointer}
+.slotSave:hover{background:#ff173f}
+#messageModal .modalBox{max-width:400px;border-top:5px solid #d00025}
+.messageIcon{font-size:42px;margin-bottom:10px}
+.messageOK{width:100%;margin-top:15px;background:#d00025;color:white;border:0;padding:13px;border-radius:6px;font-weight:bold;cursor:pointer}
+@media(max-width:500px){
+.online{font-size:10px}
+.logo img{max-width:95px}
+.advert{height:266px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.media img,.media video,.media .preview{height:125px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">
+  <img src="elawini-logo.png" alt="ELAWINI Company Logo">
+ </div>
+ <div class="online">
+  <span class="dot"></span>
+  <span id="fanCount">20,000</span>
+  <br>Fans online
+ </div>
+ <button class="menuBtn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+</header>
+
+<nav id="nav">
+ <button onclick="go('home')">Home</button>
+ <button onclick="go('registerInfo')">Create Account</button>
+ <button onclick="go('videos')">Videos</button>
+ <button onclick="go('images')">Images</button>
+ <button onclick="go('contact')">Contact Details</button>
+ <button onclick="go('ticketPage')">Ticket Login</button>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+ <div class="advert" id="advert">
+  <img src="advert1.jpg" class="show" alt="Advert 1">
+  <img src="advert2.jpg" alt="Advert 2">
+  <img src="advert3.jpg" alt="Advert 3">
+  <img src="advert4.jpg" alt="Advert 4">
+  <img src="advert5.jpg" alt="Advert 5">
+  <img src="advert6.jpg" alt="Advert 6">
+  <img src="advert7.jpg" alt="Advert 7">
+  <img src="advert8.jpg" alt="Advert 8">
+  <img src="advert9.jpg" alt="Advert 9">
+  <img src="advert10.jpg" alt="Advert 10">
+  <img src="advert11.jpg" alt="Advert 11">
+  <img src="advert12.jpg" alt="Advert 12">
+  <img src="advert13.jpg" alt="Advert 13">
+  <img src="advert14.jpg" alt="Advert 14">
+  <img src="advert15.jpg" alt="Advert 15">
+  <img src="advert16.jpg" alt="Advert 16">
+  <img src="advert17.jpg" alt="Advert 17">
+  <img src="advert18.jpg" alt="Advert 18">
+  <img src="advert19.jpg" alt="Advert 19">
+  <img src="advert20.jpg" alt="Advert 20">
+  <span class="advertLabel">UPDATE</span>
+  <div class="advertControls">
+   <button onclick="previousAdvert()">‹</button>
+   <button id="pauseAdvert" onclick="toggleAdvert()">Ⅱ</button>
+   <button onclick="nextAdvert()">›</button>
+  </div>
+ </div>
+ <div class="galleryButtons">
+  <button onclick="go('images')">▧ IMAGES</button>
+  <button onclick="go('videos')">▶ VIDEOS</button>
+ </div>
+ <h2 class="homeGalleryTitle">IMAGE GALLERY</h2>
+ <div class="grid" id="homeImageGallery"></div>
+</section>
+
+<section class="page" id="registerInfo">
+ <h2>Membership Subscription</h2>
+ <button class="secondary backButton" onclick="goBack()">← BACK</button>
+ <div class="card">
+  <h3>Important Note</h3>
+  <p>The subscription is <strong>R45.00</strong>.</p>
+  <p>If you subscribe today, you will be able to access the website's members-only images and videos for 30 days.</p>
+  <p>After 30 days, your membership will expire and you will need to renew it for another R45.00.</p>
+  <p>After your payment has been confirmed, ELAW​INI will issue your ticket code via WhatsApp or email, according to your selected delivery method.</p>
+  <button class="action" onclick="go('registerForm')">CONTINUE</button>
+ </div>
+</section>
+
+<section class="page" id="registerForm">
+ <h2>Create Your Account</h2>
+ <button class="secondary backButton" onclick="goBack()">← BACK</button>
+ <div class="card">
+  <form onsubmit="sendRegistration(event)">
+   <label>Name</label>
+   <input id="regName" required>
+   <label>Age</label>
+   <input id="regAge" type="number" min="21" required>
+   <label>Gender</label>
+   <select id="regGender" required>
+    <option value="">Choose gender</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+   </select>
+   <label>Cellphone Number</label>
+   <input id="regPhone" type="tel" required>
+   <label>Receive your ticket through</label>
+   <select id="deliveryMethod" onchange="changeDelivery()" required>
+    <option value="">Choose delivery method</option>
+    <option>WhatsApp</option>
+    <option>Email</option>
+   </select>
+   <div id="deliveryInput"></div>
+   <button class="action" type="submit">SUBMIT REGISTRATION TO WHATSAPP</button>
+  </form>
+ </div>
+</section>
+
+<section class="page" id="images">
+ <h2>IMAGE GALLERY</h2>
+ <button class="secondary backButton" onclick="goBack()">← BACK</button>
+ <p>Choose an image to view it. A valid ticket is required for full access.</p>
+ <div class="grid" id="imageGallery"></div>
+</section>
+
+<section class="page" id="videos">
+ <h2>VIDEO GALLERY</h2>
+ <button class="secondary backButton" onclick="goBack()">← BACK</button>
+ <p>Choose a video. A valid ticket is required to watch it.</p>
+ <div class="grid" id="videoGallery"></div>
+</section>
+
+<section class="page" id="ticketPage">
+ <h2>Ticket Login</h2>
+ <button class="secondary backButton" onclick="goBack()">← BACK</button>
+ <div class="card">
+  <p>Enter your 10-digit ticket code to access your membership.</p>
+  <input id="pageTicket" maxlength="10" inputmode="numeric" placeholder="Enter ticket code">
+  <button class="action" onclick="loginTicket('pageTicket','pageTicketMessage')">LOGIN</button>
+  <p id="pageTicketMessage"></p>
+  <button class="secondary" onclick="go('registerInfo')">CREATE ACCOUNT</button>
+  <div id="memberDetails"></div>
+ </div>
+</section>
+
+<section class="page" id="contact">
+ <h2>Contact Details</h2>
+ <button class="secondary backButton" onclick="goBack()">← BACK</button>
+ <div class="card">
+  <p><strong>Customer Service:</strong> WhatsApp 084 218 0202</p>
+  <p><strong>Email:</strong> elawini@gmail.com</p>
+  <p><strong>Address:</strong> Secret Room, Polokwane Central, 6743 Limpopo</p>
+  <a class="action" href="https://wa.me/27842180202" target="_blank">CONTACT US ON WHATSAPP</a>
+ </div>
+</section>
+
+<!-- ADMIN RECORDS: REMAINS AVAILABLE IN CODE -->
+
+<section class="page" id="admin">
+ <h2>ADMIN — 300 TICKET RECORDS</h2>
+ <button class="secondary backButton" onclick="goBack()">← BACK</button>
+ <div class="card">
+  <h3>Customer Ticket Management</h3>
+  <p>Every ticket has its own customer information. You can register a new client or update an existing client using the fields below.</p>
+  <p class="small">Expiry date includes date, hours and minutes.</p>
+  <input class="adminSearch" id="adminSearch" placeholder="Search ticket number or customer name" oninput="renderAdmin()">
+  <p id="slotCount"></p>
+  <div class="adminScroll">
+   <table class="slotTable">
+    <thead>
+     <tr>
+      <th>Slot No.</th>
+      <th>Ticket Number</th>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Gender</th>
+      <th>Cellphone Number</th>
+      <th>Expiry Date & Time</th>
+      <th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="adminRows"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <h2>ELAWINI</h2>
+ <p>Adults Only | 21+</p>
+ <p>Connect with us</p>
+ <a class="social" href="#">Facebook</a>
+ <a class="social" href="#">TikTok</a>
+ <a class="social" href="#">X / Twitter</a>
+ <a class="social" href="#">Instagram</a>
+ <p class="small">© ELAW​INI. All rights reserved.</p>
+</footer>
+
+<div class="modal show" id="ageGate">
+ <div class="modalBox">
+  <div class="ageLogo"><img src="elawini-logo.png" alt="ELAWINI Company Logo"></div>
+  <h2>ELAWINI AGE VERIFICATION</h2>
+  <div style="background:#260008;border-left:4px solid #e00025;padding:13px;text-align:left">
+   <h3>WARNING</h3>
+   <p>This site is for people aged 21 and older. This site contains adult content and is not suitable for people under the age of 21.</p>
+   <p>This site does not allow child sexual abuse material, exploitation, abuse, forced sexual activity or non-consensual content.</p>
+   <p>We understand that these acts are abuse and may be related to gender-based violence. ELAW​INI does not encourage exploitation or abuse.</p>
+  </div>
+  <h3>Verify Your Age</h3>
+  <p>Enter your birth month and birth year. Your age will be calculated automatically.</p>
+  <label>Birth Month</label>
+  <select id="birthMonth" onchange="checkAgeLive()">
+   <option value="">Select birth month</option>
+   <option value="1">January</option><option value="2">February</option>
+   <option value="3">March</option><option value="4">April</option>
+   <option value="5">May</option><option value="6">June</option>
+   <option value="7">July</option><option value="8">August</option>
+   <option value="9">September</option><option value="10">October</option>
+   <option value="11">November</option><option value="12">December</option>
+  </select>
+  <label>Birth Year</label>
+  <input id="birthYear" type="number" placeholder="Example: 1995" min="1900" oninput="checkAgeLive()">
+  <p id="ageResult"></p>
+  <button class="action" onclick="verifyAge()">VERIFY AND ENTER WEBSITE</button>
+  <p class="small">If you are under 21, you are not permitted to enter this website.</p>
+ </div>
+</div>
+
+<div class="modal" id="ticketPopup">
+ <div class="modalBox">
+  <h2>MEMBERSHIP REQUIRED</h2>
+  <p>To watch videos or view full images, enter your valid ticket code below.</p>
+  <input id="popupTicketInput" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit ticket code">
+  <button class="action" onclick="loginTicket('popupTicketInput','popupTicketMessage')">UNLOCK CONTENT</button>
+  <p id="popupTicketMessage"></p>
+  <button class="secondary" onclick="closeTicket()">CLOSE</button>
+  <hr style="border-color:#444">
+  <button class="secondary" onclick="closeTicket();go('registerInfo')">CREATE ACCOUNT</button>
+ </div>
+</div>
+
+<div class="modal" id="messageModal">
+ <div class="modalBox">
+  <div class="messageIcon" id="messageIcon">!</div>
+  <h2 id="messageTitle">NOTICE</h2>
+  <p id="messageText"></p>
+  <button class="messageOK" onclick="closeMessage()">OK</button>
+ </div>
+</div>
+
+<template id="imageFileInsertionSlots">
+  <!-- image1.jpg through image40.jpg -->
+  <img src="image1.jpg" alt="Image 01">
+  <img src="image2.jpg" alt="Image 02">
+  <img src="image3.jpg" alt="Image 03">
+  <img src="image4.jpg" alt="Image 04">
+  <img src="image5.jpg" alt="Image 05">
+  <img src="image6.jpg" alt="Image 06">
+  <img src="image7.jpg" alt="Image 07">
+  <img src="image8.jpg" alt="Image 08">
+  <img src="image9.jpg" alt="Image 09">
+  <img src="image10.jpg" alt="Image 10">
+  <img src="image11.jpg" alt="Image 11">
+  <img src="image12.jpg" alt="Image 12">
+  <img src="image13.jpg" alt="Image 13">
+  <img src="image14.jpg" alt="Image 14">
+  <img src="image15.jpg" alt="Image 15">
+  <img src="image16.jpg" alt="Image 16">
+  <img src="image17.jpg" alt="Image 17">
+  <img src="image18.jpg" alt="Image 18">
+  <img src="image19.jpg" alt="Image 19">
+  <img src="image20.jpg" alt="Image 20">
+  <img src="image21.jpg" alt="Image 21">
+  <img src="image22.jpg" alt="Image 22">
+  <img src="image23.jpg" alt="Image 23">
+  <img src="image24.jpg" alt="Image 24">
+  <img src="image25.jpg" alt="Image 25">
+  <img src="image26.jpg" alt="Image 26">
+  <img src="image27.jpg" alt="Image 27">
+  <img src="image28.jpg" alt="Image 28">
+  <img src="image29.jpg" alt="Image 29">
+  <img src="image30.jpg" alt="Image 30">
+  <img src="image31.jpg" alt="Image 31">
+  <img src="image32.jpg" alt="Image 32">
+  <img src="image33.jpg" alt="Image 33">
+  <img src="image34.jpg" alt="Image 34">
+  <img src="image35.jpg" alt="Image 35">
+  <img src="image36.jpg" alt="Image 36">
+  <img src="image37.jpg" alt="Image 37">
+  <img src="image38.jpg" alt="Image 38">
+  <img src="image39.jpg" alt="Image 39">
+  <img src="image40.jpg" alt="Image 40">
+</template>
+
+<template id="videoFileInsertionSlots">
+  <!-- video1.mp4 through video40.mp4 -->
+  <video src="video1.mp4" controls preload="metadata"></video>
+  <video src="video2.mp4" controls preload="metadata"></video>
+  <video src="video3.mp4" controls preload="metadata"></video>
+  <video src="video4.mp4" controls preload="metadata"></video>
+  <video src="video5.mp4" controls preload="metadata"></video>
+  <video src="video6.mp4" controls preload="metadata"></video>
+  <video src="video7.mp4" controls preload="metadata"></video>
+  <video src="video8.mp4" controls preload="metadata"></video>
+  <video src="video9.mp4" controls preload="metadata"></video>
+  <video src="video10.mp4" controls preload="metadata"></video>
+  <video src="video11.mp4" controls preload="metadata"></video>
+  <video src="video12.mp4" controls preload="metadata"></video>
+  <video src="video13.mp4" controls preload="metadata"></video>
+  <video src="video14.mp4" controls preload="metadata"></video>
+  <video src="video15.mp4" controls preload="metadata"></video>
+  <video src="video16.mp4" controls preload="metadata"></video>
+  <video src="video17.mp4" controls preload="metadata"></video>
+  <video src="video18.mp4" controls preload="metadata"></video>
+  <video src="video19.mp4" controls preload="metadata"></video>
+  <video src="video20.mp4" controls preload="metadata"></video>
+  <video src="video21.mp4" controls preload="metadata"></video>
+  <video src="video22.mp4" controls preload="metadata"></video>
+  <video src="video23.mp4" controls preload="metadata"></video>
+  <video src="video24.mp4" controls preload="metadata"></video>
+  <video src="video25.mp4" controls preload="metadata"></video>
+  <video src="video26.mp4" controls preload="metadata"></video>
+  <video src="video27.mp4" controls preload="metadata"></video>
+  <video src="video28.mp4" controls preload="metadata"></video>
+  <video src="video29.mp4" controls preload="metadata"></video>
+  <video src="video30.mp4" controls preload="metadata"></video>
+  <video src="video31.mp4" controls preload="metadata"></video>
+  <video src="video32.mp4" controls preload="metadata"></video>
+  <video src="video33.mp4" controls preload="metadata"></video>
+  <video src="video34.mp4" controls preload="metadata"></video>
+  <video src="video35.mp4" controls preload="metadata"></video>
+  <video src="video36.mp4" controls preload="metadata"></video>
+  <video src="video37.mp4" controls preload="metadata"></video>
+  <video src="video38.mp4" controls preload="metadata"></video>
+  <video src="video39.mp4" controls preload="metadata"></video>
+  <video src="video40.mp4" controls preload="metadata"></video>
+</template>
+
+<script>
+
+/* =====================================================
+   IMAGE AND VIDEO SLOTS
+===================================================== */
+
+const IMAGE_SLOTS=Array.from({length:40},(_,i)=>({
+ caption:"Image "+String(i+1).padStart(2,"0"),
+ file:"image"+(i+1)+".jpg"
+}));
+
+const VIDEO_SLOTS=Array.from({length:40},(_,i)=>({
+ caption:"Video "+String(i+1).padStart(2,"0"),
+ file:"video"+(i+1)+".mp4"
+}));
+
+/* =====================================================
+   300 TICKET RECORDS
+
+   IMPORTANT:
+   Each ticket number is followed immediately by its
+   own customer information fields.
+
+   You can edit the information directly here.
+   Default expiry for every ticket: 31 December 2027.
+===================================================== */
+
+const ticketCodes = [
+  {ticketCode:"1041531046", name:"Siyabonga", age:"22", gender:"Male", cellphone:"0763567455", expiryDate:"2026-12-21T15:10"},
+  {ticketCode:"1083651970", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1104906255", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1106456634", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1116402431", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1127978094", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1245522987", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1248786714", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1251837136", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1311570307", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1422701550", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1470939445", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1519709079", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1546696950", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1547374338", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1594312071", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1654477195", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1664847319", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1667779376", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1676168421", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1798112150", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1817804383", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1855256552", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1939042955", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1945826486", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1955345537", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1958682846", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1965067727", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1977515194", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"1983297492", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2047905204", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2067970820", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2094024844", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2125089309", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2137651678", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2139027119", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2140169349", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2145921803", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2149938334", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2181241943", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2188332531", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2227193073", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2232285036", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2274350418", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2320763135", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2351531223", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2439622619", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2445662585", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2452066459", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2465576748", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2503068227", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2566942273", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2591589823", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2625792787", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2627677155", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2699887270", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2785736751", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2811967841", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2812140441", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2825989011", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2867302554", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2926780541", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2948728483", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2960488639", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2970753705", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"2982979741", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3030106617", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3196545325", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3303082117", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3316787198", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3319936135", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3328710672", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3343292475", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3361388464", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3363629219", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3376077463", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3392080953", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3476426797", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3479708607", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3553440342", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3555656321", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3597724331", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3615507143", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3660223333", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3691864041", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3693985578", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3694860228", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3710566582", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3746317213", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3783290795", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3792347639", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3799264931", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3849232839", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3875303857", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3880327491", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3980491761", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"3987248494", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4026113008", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4034047118", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4070964768", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4095476665", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4131356954", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4131575764", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4163119785", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4226113732", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4239406957", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4274958945", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4289233844", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4311931853", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4332894265", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4361393222", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4460967357", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4466589567", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4482141802", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4482238042", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4518871744", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4590711152", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4633987776", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4642197907", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4643576871", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4645120421", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4696689457", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4700855390", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4712367625", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4713453204", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4745927824", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4776436931", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4783282817", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4853479481", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4877520294", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4882343658", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4888749350", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4919706735", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4965395580", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"4993808565", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5033992825", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5067116918", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5078551333", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5160575046", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5161807235", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5278201677", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5284391408", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5296710795", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5310195918", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5419627962", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5510938155", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5567816720", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5570828113", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5607762160", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5646751885", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5659161352", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5693307665", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5710360983", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5728765136", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5736462531", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5748253283", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5759234471", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5774080233", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5837082260", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5871743247", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5931025271", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5951406973", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5972484792", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"5996775663", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6009268066", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6124453431", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6204041308", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6231117883", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6237376063", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6241752544", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6242173772", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6288227800", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6305160342", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6317189421", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6320115677", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6461974809", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6464693977", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6474354351", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6488854841", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6491309593", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6493800024", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6583444930", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6587537178", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6618926823", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6633778586", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6642201119", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6649827836", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6687206971", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6698759353", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6704841644", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6756332150", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6805759868", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6859286614", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6882074066", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6884882440", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6923206003", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6923301988", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6924716023", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"6928691380", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7010379415", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7045593274", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7049001493", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7099469983", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7114223633", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7146318035", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7161404428", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7166868574", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7249213370", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7271954644", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7292076361", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7333678472", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7380780055", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7393195616", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7418301077", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7462972995", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7483366056", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7517938612", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7519578899", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7533932947", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7540301973", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7567496105", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7597996327", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7625464411", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7635473142", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7648059419", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7665963761", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7803990970", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7805745017", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7825844140", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7852415525", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"7887950851", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8033702319", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8047877267", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8055556030", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8086172302", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8106906538", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8110054933", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8168204967", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8184602688", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8235363119", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8285786023", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8293453178", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8299146480", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8316648259", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8339176912", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8370987661", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8377088167", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8380507338", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8429141456", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8478529823", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8507497883", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8531118333", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8588769565", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8612747444", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8664882079", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8737025391", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8763140509", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8826851692", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8854238082", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8868054898", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8879525611", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8934927891", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8943866829", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8982597239", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8987073217", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"8995970241", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9080621072", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9123612497", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9155819200", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9285415473", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9292791081", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9303285822", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9309500117", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9333798503", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9410288290", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9421518487", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9438411468", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9462806178", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9526836552", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9573276057", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9592390865", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9597198563", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9623534576", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9639245200", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9673185158", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9677466102", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9691572571", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9697354961", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9703905715", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9786748825", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9805620900", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9807209816", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9894264595", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9894847574", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9904586976", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9916336966", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9922723063", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9957813353", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9963334018", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
+  {ticketCode:"9986353481", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"}
+];
+
+/* =====================================================
+   LOAD AND SAVE CUSTOMER INFORMATION
+===================================================== */
+
+const STORAGE_KEY="elawini_ticket_records_v1";
+
+function loadTicketRecords(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(!Array.isArray(saved))return;
+
+  saved.forEach(record=>{
+   const original=ticketCodes.find(v=>v.ticketCode===record.ticketCode);
+   if(original){
+    original.name=record.name||"";
+    original.age=record.age||"";
+    original.gender=record.gender||"";
+    original.cellphone=record.cellphone||"";
+    original.expiryDate=record.expiryDate||"2027-12-31T23:59";
+   }
+  });
+ }catch(error){
+  console.error("Could not load ticket records:",error);
+ }
+}
+
+function saveTicketRecords(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(ticketCodes));
+  return true;
+ }catch(error){
+  showMessage("Storage Error","Your customer information could not be saved. Please check your browser storage.","error");
+  return false;
+ }
+}
+
+/* =====================================================
+   BEAUTIFUL VALIDATION MESSAGES
+===================================================== */
+
+function showMessage(title,message,type="info"){
+ const modal=document.getElementById("messageModal");
+ document.getElementById("messageTitle").textContent=title;
+ document.getElementById("messageText").textContent=message;
+
+ const icon=document.getElementById("messageIcon");
+
+ if(type==="success"){
+  icon.textContent="✓";
+  icon.style.color="#36d77b";
+ }else if(type==="error"){
+  icon.textContent="!";
+  icon.style.color="#ff506b";
+ }else{
+  icon.textContent="ℹ";
+  icon.style.color="#f21b40";
+ }
+
+ modal.classList.add("show");
+}
+
+function closeMessage(){
+ document.getElementById("messageModal").classList.remove("show");
+}
+
+/* =====================================================
+   AGE VERIFICATION
+===================================================== */
+
+let ageApproved=false;
+
+function checkAgeLive(){
+ const month=Number(document.getElementById("birthMonth").value);
+ const year=Number(document.getElementById("birthYear").value);
+ const result=document.getElementById("ageResult");
+
+ if(!month||!year){
+  result.textContent="";
+  return;
+ }
+
+ const now=new Date();
+ let age=now.getFullYear()-year;
+ if(now.getMonth()+1<month)age--;
+
+ if(year<1900||year>now.getFullYear()){
+  result.textContent="Please enter a valid birth year.";
+  result.className="error";
+ }else if(age<21){
+  result.textContent="Access denied. You must be 21 or older.";
+  result.className="error";
+ }else{
+  result.textContent="Calculated age: "+age+" years. You may continue.";
+  result.className="success";
+ }
+}
+
+function verifyAge(){
+ const month=Number(document.getElementById("birthMonth").value);
+ const year=Number(document.getElementById("birthYear").value);
+
+ if(!month||!year){
+  showMessage("Missing Information","Please enter your birth month and year.","error");
+  return;
+ }
+
+ const now=new Date();
+ let age=now.getFullYear()-year;
+ if(now.getMonth()+1<month)age--;
+
+ if(year<1900||year>now.getFullYear()||age<21){
+  document.getElementById("ageResult").textContent="Access denied. This website is for people aged 21 and older.";
+  document.getElementById("ageResult").className="error";
+  showMessage("Access Denied","This website is for people aged 21 and older.","error");
+  return;
+ }
+
+ ageApproved=true;
+ document.getElementById("ageGate").classList.remove("show");
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function toggleMenu(){
+ const nav=document.getElementById("nav");
+ nav.style.display=nav.style.display==="flex"?"none":"flex";
+}
+
+let pageHistory=[];
+let currentPageId="home";
+
+function goBack(){
+ const previous=pageHistory.pop()||"home";
+ showPage(previous);
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(id);
+ if(target)target.classList.add("active");
+ document.getElementById("nav").style.display="none";
+ currentPageId=id;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function go(id){
+ if(!ageApproved){
+  document.getElementById("ageGate").classList.add("show");
+  return;
+ }
+ if(id!==currentPageId)pageHistory.push(currentPageId);
+ showPage(id);
+}
+
+/* =====================================================
+   MEMBERSHIP
+===================================================== */
+
+let activeMember=null;
+
+function findTicket(code){
+ return ticketCodes.find(v=>v.ticketCode===String(code).trim());
+}
+
+function membershipValid(v){
+ return v&&v.name.trim()!==""&&v.age!==""&&v.gender!==""&&
+ new Date()<=new Date(v.expiryDate);
+}
+
+function loginTicket(inputId,messageId){
+ const code=document.getElementById(inputId).value.trim();
+ const message=document.getElementById(messageId);
+ const v=findTicket(code);
+
+ if(!v){
+  message.textContent="Incorrect ticket code. Please check your code and try again.";
+  message.className="error";
+  return;
+ }
+
+ if(!v.name||!v.name.trim()){
+  message.textContent="This ticket has not yet been registered to a customer.";
+  message.className="error";
+  showMessage("Ticket Not Registered","This ticket number does not have a registered customer yet. Please contact the Admin.","error");
+  return;
+ }
+
+ if(!membershipValid(v)){
+  message.textContent="Sorry, your membership has expired. Please contact the Admin to renew.";
+  message.className="error";
+  showMessage("Membership Expired","Your membership has expired. Please contact the Admin to renew your membership.","error");
+  return;
+ }
+
+ activeMember=v;
+ message.textContent="Ticket accepted. Welcome to ELAW​INI.";
+ message.className="success";
+ showMemberDetails();
+ closeTicket();
+
+ document.querySelectorAll(".media").forEach(card=>card.classList.add("unlocked"));
+}
+
+function showMemberDetails(){
+ if(!activeMember)return;
+
+ document.getElementById("memberDetails").innerHTML=
+ `<div class="card">
+ <h3>Your Membership Details</h3>
+ <p><strong>Ticket code:</strong> ${activeMember.ticketCode}</p>
+ <p><strong>Name:</strong> ${escapeHTML(activeMember.name)}</p>
+ <p><strong>Age:</strong> ${escapeHTML(activeMember.age)}</p>
+ <p><strong>Gender:</strong> ${escapeHTML(activeMember.gender)}</p>
+ <p><strong>Cellphone:</strong> ${escapeHTML(activeMember.cellphone)}</p>
+ <p><strong>Account expiry:</strong> ${escapeHTML(activeMember.expiryDate.replace("T"," "))}</p>
+ </div>`;
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[ch]);
+}
+
+function closeTicket(){
+ document.getElementById("ticketPopup").classList.remove("show");
+}
+
+/* =====================================================
+   GALLERY CARDS
+===================================================== */
+
+function makeCard(item,type){
+ const card=document.createElement("div");
+ card.className="media";
+
+ const preview=document.createElement("div");
+ preview.className="preview";
+ preview.innerHTML=(type==="video"?"▶":"▧")+"<small>"+item.caption+"</small>";
+ card.appendChild(preview);
+
+ if(type==="image"){
+  const img=document.createElement("img");
+  img.src=item.file;
+  img.alt=item.caption;
+  img.loading="lazy";
+
+  img.onload=()=>preview.style.display="none";
+  img.onerror=()=>{
+   img.style.display="none";
+   preview.style.display="flex";
+  };
+  card.insertBefore(img,preview);
+ }else{
+  const video=document.createElement("video");
+  video.preload="metadata";
+  video.src=item.file;
+  video.muted=true;
+  video.playsInline=true;
+
+  video.onerror=()=>{
+   video.style.display="none";
+   preview.style.display="flex";
+  };
+  card.insertBefore(video,preview);
+ }
+
+ const caption=document.createElement("p");
+ caption.textContent=item.caption;
+ card.appendChild(caption);
+
+ card.addEventListener("click",()=>{
+  if(!membershipValid(activeMember)){
+   if(activeMember){
+    showMessage("Membership Expired","Sorry, your account has expired. Please contact the Admin to renew.","error");
+    activeMember=null;
+   }
+   document.getElementById("ticketPopup").classList.add("show");
+   return;
+  }
+
+  if(type==="video"){
+   const video=card.querySelector("video");
+   if(!video||video.error){
+    showMessage("Video Not Found","Check this filename: "+item.file,"error");
+    return;
+   }
+
+   document.querySelectorAll(".media video").forEach(v=>{
+    if(v!==video)v.pause();
+   });
+
+   video.controls=true;
+   video.muted=false;
+   preview.style.display="none";
+   video.style.filter="none";
+
+   video.play().catch(()=>{
+    showMessage("Video Playback","Please press play to watch the video.","info");
+   });
+  }else{
+   const img=card.querySelector("img");
+   if(!img||!img.complete||!img.naturalWidth){
+    showMessage("Image Not Found","Check this filename: "+item.file,"error");
+    return;
+   }
+   img.style.filter="none";
+   window.open(item.file,"_blank");
+  }
+ });
+
+ return card;
+}
+
+/* =====================================================
+   BUILD GALLERIES
+===================================================== */
+
+function buildGalleries(){
+ const homeGallery=document.getElementById("homeImageGallery");
+ const imageGallery=document.getElementById("imageGallery");
+ const videoGallery=document.getElementById("videoGallery");
+
+ homeGallery.innerHTML="";
+ imageGallery.innerHTML="";
+ videoGallery.innerHTML="";
+
+ IMAGE_SLOTS.forEach(item=>{
+  homeGallery.appendChild(makeCard(item,"image"));
+  imageGallery.appendChild(makeCard(item,"image"));
+ });
+
+ VIDEO_SLOTS.forEach(item=>{
+  videoGallery.appendChild(makeCard(item,"video"));
+ });
+}
+
+/* =====================================================
+   REGISTRATION TO WHATSAPP
+===================================================== */
+
+function changeDelivery(){
+ const method=document.getElementById("deliveryMethod").value;
+ const box=document.getElementById("deliveryInput");
+
+ if(method==="Email"){
+  box.innerHTML='<label>Email Address</label><input id="deliveryContact" type="email" required>';
+ }else if(method==="WhatsApp"){
+  box.innerHTML='<label>WhatsApp Number</label><input id="deliveryContact" type="tel" required>';
+ }else{
+  box.innerHTML="";
+ }
+}
+
+function sendRegistration(e){
+ e.preventDefault();
+
+ const age=Number(document.getElementById("regAge").value);
+
+ if(age<21){
+  showMessage("Registration Denied","Registration is only available to people aged 21 and older.","error");
+  return;
+ }
+
+ const method=document.getElementById("deliveryMethod").value;
+ const contact=document.getElementById("deliveryContact")?.value||"";
+
+ const msg=
+ "ELAWINI MEMBERSHIP REGISTRATION\n"+
+ "Name: "+document.getElementById("regName").value+"\n"+
+ "Age: "+age+"\n"+
+ "Gender: "+document.getElementById("regGender").value+"\n"+
+ "Cellphone: "+document.getElementById("regPhone").value+"\n"+
+ "Ticket delivery: "+method+"\n"+
+ "Delivery contact: "+contact+"\n"+
+ "Subscription: R45.00 for 30 days";
+
+ window.open("https://wa.me/27842180202?text="+encodeURIComponent(msg),"_blank");
+}
+
+/* =====================================================
+   ADMIN TICKET RECORD EDITOR
+
+   Each displayed row edits the matching object above.
+   SAVE updates that exact ticket record and stores it.
+===================================================== */
+
+function renderAdmin(){
+ const search=(document.getElementById("adminSearch")?.value||"").toLowerCase();
+ const rows=document.getElementById("adminRows");
+ rows.innerHTML="";
+
+ let displayed=0;
+
+ ticketCodes.forEach((v,index)=>{
+  const searchable=[
+   v.ticketCode,v.name,v.age,v.gender,v.cellphone,v.expiryDate
+  ].join(" ").toLowerCase();
+
+  if(!searchable.includes(search))return;
+
+  displayed++;
+
+  const tr=document.createElement("tr");
+
+  function cell(content){
+   const td=document.createElement("td");
+   td.appendChild(content);
+   tr.appendChild(td);
+  }
+
+  function textInput(value,placeholder,type="text"){
+   const input=document.createElement("input");
+   input.type=type;
+   input.value=value||"";
+   input.placeholder=placeholder;
+   return input;
+  }
+
+  const number=document.createElement("span");
+  number.className="slotNumber";
+  number.textContent=index+1;
+  cell(number);
+
+  const ticket=document.createElement("strong");
+  ticket.textContent=v.ticketCode;
+  cell(ticket);
+
+  const name=textInput(v.name,"Enter customer name");
+  cell(name);
+
+  const age=textInput(v.age,"Age","number");
+  age.min="21";
+  cell(age);
+
+  const gender=document.createElement("select");
+  ["","Male","Female","Other"].forEach(option=>{
+   const opt=document.createElement("option");
+   opt.value=option;
+   opt.textContent=option||"Choose gender";
+   gender.appendChild(opt);
+  });
+  gender.value=v.gender||"";
+  cell(gender);
+
+  const phone=textInput(v.cellphone,"Cellphone number","tel");
+  cell(phone);
+
+  const expiry=textInput(v.expiryDate,"Expiry date and time","datetime-local");
+  cell(expiry);
+
+  const button=document.createElement("button");
+  button.className="slotSave";
+  button.textContent="SAVE";
+
+  button.addEventListener("click",()=>{
+   const customerName=name.value.trim();
+   const customerAge=age.value.trim();
+   const customerGender=gender.value;
+   const customerPhone=phone.value.trim();
+   const customerExpiry=expiry.value;
+
+   if(customerName||customerAge||customerGender||customerPhone){
+    if(!customerName||!customerAge||!customerGender||!customerPhone||!customerExpiry){
+     showMessage("Incomplete Customer Details","Please complete the name, age, gender, cellphone number and expiry date and time before saving.","error");
+     return;
+    }
+
+    if(!Number.isFinite(Number(customerAge))||Number(customerAge)<21){
+     showMessage("Invalid Age","Please enter a valid age. The customer must be 21 years or older.","error");
+     return;
+    }
+
+    if(!/^[0-9+\s()-]{7,20}$/.test(customerPhone)){
+     showMessage("Invalid Cellphone","Please enter a valid cellphone number.","error");
+     return;
+    }
+   }
+
+   v.name=customerName;
+   v.age=customerAge;
+   v.gender=customerGender;
+   v.cellphone=customerPhone;
+   v.expiryDate=customerExpiry||"2027-12-31T23:59";
+
+   if(saveTicketRecords()){
+    showMessage("Saved Successfully","Ticket slot "+(index+1)+" has been updated successfully.","success");
+    renderAdmin();
+   }
+  });
+
+  cell(button);
+  rows.appendChild(tr);
+ });
+
+ document.getElementById("slotCount").textContent=
+ "Showing "+displayed+" of "+ticketCodes.length+" ticket slots.";
+}
+
+/* =====================================================
+   ADVERT SLIDESHOW
+===================================================== */
+
+let slideIndex=0;
+let advertPaused=false;
+const advertSlides=document.querySelectorAll("#advert img");
+
+function showAdvert(index){
+ if(!advertSlides.length)return;
+
+ advertSlides.forEach(img=>img.classList.remove("show"));
+ const total=advertSlides.length;
+
+ for(let i=0;i<total;i++){
+  const check=(index+i+total)%total;
+  const img=advertSlides[check];
+
+  if(img.complete&&img.naturalWidth){
+   slideIndex=check;
+   img.classList.add("show");
+   return;
+  }
+ }
+}
+
+advertSlides.forEach((img,index)=>{
+ img.addEventListener("load",()=>{
+  if(!document.querySelector("#advert img.show"))showAdvert(index);
+ });
+ img.addEventListener("error",()=>img.classList.remove("show"));
+});
+
+function nextAdvert(){
+ if(advertSlides.length)showAdvert((slideIndex+1)%advertSlides.length);
+}
+
+function previousAdvert(){
+ if(advertSlides.length)showAdvert((slideIndex-1+advertSlides.length)%advertSlides.length);
+}
+
+function toggleAdvert(){
+ advertPaused=!advertPaused;
+ document.getElementById("pauseAdvert").textContent=advertPaused?"▶":"Ⅱ";
+}
+
+setInterval(()=>{
+ if(!advertPaused)nextAdvert();
+},6000);
+
+/* =====================================================
+   DISPLAY COUNTER
+===================================================== */
+
+let fanNumber=20000;
+
+function updateFans(){
+ const now=new Date();
+ const seconds=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+ const dayFactor=Math.sin((seconds/86400)*Math.PI*2);
+
+ fanNumber=20000+Math.floor((dayFactor+1)*10000)+Math.floor(Math.random()*300);
+
+ document.getElementById("fanCount").textContent=fanNumber.toLocaleString("en-ZA");
+}
+
+/* =====================================================
+   INITIALISE WEBSITE
+===================================================== */
+
+loadTicketRecords();
+buildGalleries();
+renderAdmin();
+showAdvert(0);
+updateFans();
+setInterval(updateFans,5000);
+
+</script>
+
+</body>
+</html>
