@@ -34,8 +34,8 @@ h1,h2,h3{color:#f21b40}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
 .media{background:#181818;border:1px solid #444;border-radius:7px;overflow:hidden;cursor:pointer}
 .media img,.media video{width:100%;height:155px;object-fit:cover;display:block;background:#080808}
-.media .preview{height:155px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(145deg,#292929,#080808);color:#ff2448;font-size:40px}
-.media .preview small{font-size:11px;color:#bbb;margin-top:8px}
+.media .preview{height:155px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#101010;color:#aaa;font-size:14px}.media .preview svg{width:42px;height:42px;stroke:#aaa;fill:none;stroke-width:1.8}.media video{object-fit:cover}
+.media .preview small{font-size:11px;color:#bbb;margin-top:8px}.media video{background:#080808}.media .preview{min-height:125px}
 .media p{margin:0;padding:9px;text-align:center;font-size:12px;overflow-wrap:anywhere}
 .card{background:#171717;border:1px solid #444;padding:17px;border-radius:8px;margin:14px 0}
 label{display:block;color:#ddd;font-size:13px;margin-top:10px}
@@ -108,8 +108,8 @@ footer{background:#141414;text-align:center;padding:25px;margin-top:30px;color:#
 
 <section class="page active" id="home">
  <div class="advert" id="advert">
-  <img src="2222A.png" class="show" alt="Advert 1">
-  <img src="2222.png" alt="Advert 2">
+  <img src="1111A.png" class="show" alt="Advert 1">
+  <img src="advert2.jpg" alt="Advert 2">
   <img src="advert3.jpg" alt="Advert 3">
   <img src="advert4.jpg" alt="Advert 4">
   <img src="advert5.jpg" alt="Advert 5">
@@ -321,8 +321,8 @@ footer{background:#141414;text-align:center;padding:25px;margin-top:30px;color:#
 </div>
 
 <template id="imageFileInsertionSlots">
-  <!-- image1.png through image40.png -->
-  <img src="2222A.png" alt="2222A">
+  <!-- Edit these 40 src filenames to match the image files in the same folder. -->
+  <img src="1111A.png" alt="1111A">
   <img src="1111A.png" alt="Image 02">
   <img src="image3.jpg" alt="Image 03">
   <img src="image4.jpg" alt="Image 04">
@@ -365,7 +365,7 @@ footer{background:#141414;text-align:center;padding:25px;margin-top:30px;color:#
 </template>
 
 <template id="videoFileInsertionSlots">
-  <!-- video1.mp4 through video40.mp4 -->
+  <!-- Edit these 40 src filenames to match the video files in the same folder. -->
   <video src="video1.mp4" controls preload="metadata"></video>
   <video src="video2.mp4" controls preload="metadata"></video>
   <video src="video3.mp4" controls preload="metadata"></video>
@@ -414,15 +414,18 @@ footer{background:#141414;text-align:center;padding:25px;margin-top:30px;color:#
    IMAGE AND VIDEO SLOTS
 ===================================================== */
 
-const IMAGE_SLOTS=Array.from({length:40},(_,i)=>({
- caption:"Image "+String(i+1).padStart(2,"0"),
- file:"image"+(i+1)+".jpg"
-}));
-
-const VIDEO_SLOTS=Array.from({length:40},(_,i)=>({
- caption:"Video "+String(i+1).padStart(2,"0"),
- file:"video"+(i+1)+".mp4"
-}));
+/* Read elements from template.content. Template children are not
+   returned by document.querySelectorAll(), which caused empty galleries. */
+const imageTemplate=document.getElementById("imageFileInsertionSlots");
+const videoTemplate=document.getElementById("videoFileInsertionSlots");
+const IMAGE_SLOTS=Array.from(
+ imageTemplate ? imageTemplate.content.querySelectorAll("img") : [],
+ (img,index)=>({caption:"Image "+String(index+1).padStart(2,"0"),file:img.getAttribute("src") || ""})
+);
+const VIDEO_SLOTS=Array.from(
+ videoTemplate ? videoTemplate.content.querySelectorAll("video") : [],
+ (video,index)=>({caption:"Video "+String(index+1).padStart(2,"0"),file:video.getAttribute("src") || ""})
+);
 
 /* =====================================================
    300 TICKET RECORDS
@@ -972,45 +975,60 @@ function closeTicket(){
    GALLERY CARDS
 ===================================================== */
 
+function missingPreview(caption,type){
+ const box=document.createElement("div");
+ box.className="preview";
+ box.setAttribute("role","img");
+ box.setAttribute("aria-label",(type==="video"?"Video":"Picture")+" not inserted: "+caption);
+ box.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="38" height="34" rx="3"></rect><circle cx="17" cy="18" r="4"></circle><path d="M7 35l11-11 8 8 6-6 9 9"></path><path d="M9 5l30 38"></path></svg><small>File not inserted</small>';
+ return box;
+}
+
 function makeCard(item,type){
  const card=document.createElement("div");
  card.className="media";
-
- const preview=document.createElement("div");
- preview.className="preview";
- preview.innerHTML=(type==="video"?"▶":"▧")+"<small>"+item.caption+"</small>";
- card.appendChild(preview);
+ const caption=document.createElement("p");
+ caption.textContent=item.caption;
 
  if(type==="image"){
   const img=document.createElement("img");
   img.src=item.file;
-  img.alt=item.caption;
+  img.alt=item.caption+" — picture not inserted";
   img.loading="lazy";
-
-  img.onload=()=>preview.style.display="none";
-  img.onerror=()=>{
+  img.addEventListener("load",()=>{
+   if(img.naturalWidth>0){
+    const fallback=card.querySelector(".preview");
+    if(fallback)fallback.remove();
+    img.style.display="block";
+   }
+  });
+  img.addEventListener("error",()=>{
    img.style.display="none";
-   preview.style.display="flex";
-  };
-  card.insertBefore(img,preview);
+   if(!card.querySelector(".preview"))card.insertBefore(missingPreview(item.caption,"image"),caption);
+  });
+  card.appendChild(img);
  }else{
   const video=document.createElement("video");
-  video.preload="metadata";
   video.src=item.file;
+  video.preload="metadata";
   video.muted=true;
   video.playsInline=true;
-
-  video.onerror=()=>{
+  video.controls=true;
+  video.setAttribute("aria-label",item.caption+" video preview");
+  video.addEventListener("loadeddata",()=>{
+   video.pause();
+   video.style.display="block";
+   const fallback=card.querySelector(".preview");
+   if(fallback)fallback.remove();
+  });
+  video.addEventListener("error",()=>{
    video.style.display="none";
-   preview.style.display="flex";
-  };
-  card.insertBefore(video,preview);
+   if(!card.querySelector(".preview"))card.insertBefore(missingPreview(item.caption,"video"),caption);
+  });
+  card.appendChild(video);
  }
 
- const caption=document.createElement("p");
- caption.textContent=item.caption;
  card.appendChild(caption);
-
  card.addEventListener("click",()=>{
   if(!membershipValid(activeMember)){
    if(activeMember){
@@ -1020,37 +1038,27 @@ function makeCard(item,type){
    document.getElementById("ticketPopup").classList.add("show");
    return;
   }
-
   if(type==="video"){
    const video=card.querySelector("video");
-   if(!video||video.error){
+   if(!video||video.error||video.readyState===0){
     showMessage("Video Not Found","Check this filename: "+item.file,"error");
     return;
    }
-
    document.querySelectorAll(".media video").forEach(v=>{
-    if(v!==video)v.pause();
+    if(v!==video){v.pause();v.controls=true;v.muted=true;}
    });
-
    video.controls=true;
    video.muted=false;
-   preview.style.display="none";
-   video.style.filter="none";
-
-   video.play().catch(()=>{
-    showMessage("Video Playback","Please press play to watch the video.","info");
-   });
+   video.play().catch(()=>showMessage("Video Playback","Please press the play control to watch the video.","info"));
   }else{
    const img=card.querySelector("img");
    if(!img||!img.complete||!img.naturalWidth){
     showMessage("Image Not Found","Check this filename: "+item.file,"error");
     return;
    }
-   img.style.filter="none";
-   window.open(item.file,"_blank");
+   window.open(item.file,"_blank","noopener");
   }
  });
-
  return card;
 }
 
@@ -1245,49 +1253,46 @@ function renderAdmin(){
 
 let slideIndex=0;
 let advertPaused=false;
-const advertSlides=document.querySelectorAll("#advert img");
+const advertSlides=Array.from(document.querySelectorAll("#advert img"));
 
 function showAdvert(index){
  if(!advertSlides.length)return;
-
- advertSlides.forEach(img=>img.classList.remove("show"));
+ advertSlides.forEach(img=>{
+  img.classList.remove("show");
+  img.style.display="none";
+ });
  const total=advertSlides.length;
-
- for(let i=0;i<total;i++){
-  const check=(index+i+total)%total;
-  const img=advertSlides[check];
-
-  if(img.complete&&img.naturalWidth){
-   slideIndex=check;
-   img.classList.add("show");
-   return;
-  }
- }
+ slideIndex=((index%total)+total)%total;
+ const activeSlide=advertSlides[slideIndex];
+ /* Keep the chosen slide visible even if its image file is missing.
+    This exposes the browser's broken-image indicator/alt text. */
+ activeSlide.style.display="block";
+ activeSlide.classList.add("show");
 }
 
 advertSlides.forEach((img,index)=>{
+ img.alt="Advert "+(index+1)+" — picture not inserted";
  img.addEventListener("load",()=>{
-  if(!document.querySelector("#advert img.show"))showAdvert(index);
+  if(img.naturalWidth>0 && index===slideIndex){
+   img.style.display="block";
+   img.classList.add("show");
+  }
  });
- img.addEventListener("error",()=>img.classList.remove("show"));
+ img.addEventListener("error",()=>{
+  if(index===slideIndex){
+   img.style.display="block";
+   img.classList.add("show");
+  }
+ });
 });
 
-function nextAdvert(){
- if(advertSlides.length)showAdvert((slideIndex+1)%advertSlides.length);
-}
-
-function previousAdvert(){
- if(advertSlides.length)showAdvert((slideIndex-1+advertSlides.length)%advertSlides.length);
-}
-
+function nextAdvert(){if(advertSlides.length)showAdvert(slideIndex+1);}
+function previousAdvert(){if(advertSlides.length)showAdvert(slideIndex-1);}
 function toggleAdvert(){
  advertPaused=!advertPaused;
  document.getElementById("pauseAdvert").textContent=advertPaused?"▶":"Ⅱ";
 }
-
-setInterval(()=>{
- if(!advertPaused)nextAdvert();
-},6000);
+setInterval(()=>{if(!advertPaused)nextAdvert();},6000);
 
 /* =====================================================
    DISPLAY COUNTER
