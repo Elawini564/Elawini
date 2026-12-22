@@ -83,123 +83,45 @@ footer{background:#141414;text-align:center;padding:25px;margin-top:30px;color:#
 
 <body>
 
-<header>
- <div class="logo">
-  <img src="555511.png" alt="ELAWINI Company Logo">
- </div>
- <div class="online">
-  <span class="dot"></span>
-  <span id="fanCount">20,000</span>
-  <br>Fans online
- </div>
- <button class="menuBtn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-</header>
-
+<header><div class="logo"><img src="555511.png" alt="ELAWINI Company Logo"></div><div class="online"><span class="dot"></span><span id="fanCount">20,000</span><br>Fans online</div><button class="menuBtn" onclick="toggleMenu()" aria-label="Open menu">☰</button></header>
 <nav id="nav">
- <button onclick="go('home')">Home</button>
- <button onclick="go('registerInfo')">Create Account</button>
- <button onclick="go('videos')">Videos</button>
- <button onclick="go('images')">Images</button>
- <button onclick="go('contact')">Contact Details</button>
- <button onclick="go('ticketPage')">Ticket Login</button>
+<button onclick="go('home')">Home</button><button onclick="go('registerInfo')">Create Account</button><button onclick="go('videos')">Videos</button><button onclick="go('images')">Images</button><button onclick="go('contact')">Contact Details</button><button onclick="go('ticketPage')">Ticket Login</button>
 </nav>
-
 <main>
-
 <section class="page active" id="home">
- <div class="advert" id="advert">
-  <img src="1111A.png" class="show" alt="Advert 1">
-  <img src="advert2.jpg" alt="Advert 2">
-  <img src="advert3.jpg" alt="Advert 3">
-  <img src="advert4.jpg" alt="Advert 4">
-  <img src="advert5.jpg" alt="Advert 5">
-  <img src="advert6.jpg" alt="Advert 6">
-  <img src="advert7.jpg" alt="Advert 7">
-  <img src="advert8.jpg" alt="Advert 8">
-  <img src="advert9.jpg" alt="Advert 9">
-  <img src="advert10.jpg" alt="Advert 10">
-  <img src="advert11.jpg" alt="Advert 11">
-  <img src="advert12.jpg" alt="Advert 12">
-  <img src="advert13.jpg" alt="Advert 13">
-  <img src="advert14.jpg" alt="Advert 14">
-  <img src="advert15.jpg" alt="Advert 15">
-  <img src="advert16.jpg" alt="Advert 16">
-  <img src="advert17.jpg" alt="Advert 17">
-  <img src="advert18.jpg" alt="Advert 18">
-  <img src="advert19.jpg" alt="Advert 19">
-  <img src="advert20.jpg" alt="Advert 20">
-  <span class="advertLabel">UPDATE</span>
-  <div class="advertControls">
-   <button onclick="previousAdvert()">‹</button>
-   <button id="pauseAdvert" onclick="toggleAdvert()">Ⅱ</button>
-   <button onclick="nextAdvert()">›</button>
-  </div>
- </div>
- <div class="galleryButtons">
-  <button onclick="go('images')">▧ IMAGES</button>
-  <button onclick="go('videos')">▶ VIDEOS</button>
- </div>
- <h2 class="homeGalleryTitle">IMAGE GALLERY</h2>
- <div class="grid" id="homeImageGallery"></div>
+<div class="advert" id="advert">
+<img src="1111A.png" class="show" alt="Advert 1">
+<img src="advert2.jpg" alt="Advert 2">
+<img src="advert3.jpg" alt="Advert 3">
+<img src="advert4.jpg" alt="Advert 4">
+<img src="advert5.jpg" alt="Advert 5">
+<img src="advert6.jpg" alt="Advert 6">
+<img src="advert7.jpg" alt="Advert 7">
+<img src="advert8.jpg" alt="Advert 8">
+<img src="advert9.jpg" alt="Advert 9">
+<img src="advert10.jpg" alt="Advert 10">
+<img src="advert11.jpg" alt="Advert 11">
+<img src="advert12.jpg" alt="Advert 12">
+<img src="advert13.jpg" alt="Advert 13">
+<img src="advert14.jpg" alt="Advert 14">
+<img src="advert15.jpg" alt="Advert 15">
+<img src="advert16.jpg" alt="Advert 16">
+<img src="advert17.jpg" alt="Advert 17">
+<img src="advert18.jpg" alt="Advert 18">
+<img src="advert19.jpg" alt="Advert 19">
+<img src="advert20.jpg" alt="Advert 20">
+<span class="advertLabel">UPDATE</span><div class="advertControls"><button onclick="previousAdvert()">‹</button><button id="pauseAdvert" onclick="toggleAdvert()">Ⅱ</button><button onclick="nextAdvert()">›</button></div></div>
+<div class="galleryButtons"><button onclick="go('images')">▧ IMAGES</button><button onclick="go('videos')">▶ VIDEOS</button></div>
+<h2 class="homeGalleryTitle">IMAGE GALLERY</h2><div class="grid" id="homeImageGallery"></div>
 </section>
-
-<section class="page" id="registerInfo">
- <h2>Membership Subscription</h2>
- <button class="secondary backButton" onclick="goBack()">← BACK</button>
- <div class="card">
-  <h3>Important Note</h3>
-  <p>The subscription is <strong>R45.00</strong>.</p>
-  <p>If you subscribe today, you will be able to access the website's members-only images and videos for 30 days.</p>
-  <p>After 30 days, your membership will expire and you will need to renew it for another R45.00.</p>
-  <p>After your payment has been confirmed, ELAW​INI will issue your ticket code via WhatsApp or email, according to your selected delivery method.</p>
-  <button class="action" onclick="go('registerForm')">CONTINUE</button>
- </div>
-</section>
-
-<section class="page" id="registerForm">
- <h2>Create Your Account</h2>
- <button class="secondary backButton" onclick="goBack()">← BACK</button>
- <div class="card">
-  <form onsubmit="sendRegistration(event)">
-   <label>Name</label>
-   <input id="regName" required>
-   <label>Age</label>
-   <input id="regAge" type="number" min="21" required>
-   <label>Gender</label>
-   <select id="regGender" required>
-    <option value="">Choose gender</option>
-    <option>Male</option>
-    <option>Female</option>
-    <option>Other</option>
-   </select>
-   <label>Cellphone Number</label>
-   <input id="regPhone" type="tel" required>
-   <label>Receive your ticket through</label>
-   <select id="deliveryMethod" onchange="changeDelivery()" required>
-    <option value="">Choose delivery method</option>
-    <option>WhatsApp</option>
-    <option>Email</option>
-   </select>
-   <div id="deliveryInput"></div>
-   <button class="action" type="submit">SUBMIT REGISTRATION TO WHATSAPP</button>
-  </form>
- </div>
-</section>
-
-<section class="page" id="images">
- <h2>IMAGE GALLERY</h2>
- <button class="secondary backButton" onclick="goBack()">← BACK</button>
- <p>Choose an image to view it. A valid ticket is required for full access.</p>
- <div class="grid" id="imageGallery"></div>
-</section>
-
-<section class="page" id="videos">
- <h2>VIDEO GALLERY</h2>
- <button class="secondary backButton" onclick="goBack()">← BACK</button>
- <p>Choose a video. A valid ticket is required to watch it.</p>
- <div class="grid" id="videoGallery"></div>
-</section>
-
+<section class="page" id="registerInfo"><h2>Membership Subscription</h2><button class="secondary backButton" onclick="goBack()">← BACK</button><div class="card"><h3>Important Note</h3><p>The subscription is <strong>R45.00</strong>.</p><p>If you subscribe today, you will be able to access members-only images and videos for 30 days.</p><p>After 30 days, membership expires and must be renewed for another R45.00.</p><p>After payment is confirmed, ELAW​INI will issue your ticket code via WhatsApp or email.</p><button class="action" onclick="go('registerForm')">CONTINUE</button></div></section>
+<section class="page" id="registerForm"><h2>Create Your Account</h2><button class="secondary backButton" onclick="goBack()">← BACK</button><div class="card"><form onsubmit="sendRegistration(event)">
+<label>Name</label><input id="regName" required><label>Age</label><input id="regAge" type="number" min="21" required>
+<label>Gender</label><select id="regGender" required><option value="">Choose gender</option><option>Male</option><option>Female</option><option>Other</option></select>
+<label>Cellphone Number</label><input id="regPhone" type="tel" required><label>Receive your ticket through</label><select id="deliveryMethod" onchange="changeDelivery()" required><option value="">Choose delivery method</option><option>WhatsApp</option><option>Email</option></select><div id="deliveryInput"></div>
+<button class="action" type="submit">SUBMIT REGISTRATION TO WHATSAPP</button></form></div></section>
+<section class="page" id="images"><h2>IMAGE GALLERY</h2><button class="secondary backButton" onclick="goBack()">← BACK</button><p>Choose an image to view it. A valid ticket is required for full access.</p><div class="grid" id="imageGallery"></div></section>
+<section class="page" id="videos"><h2>VIDEO GALLERY</h2><button class="secondary backButton" onclick="goBack()">← BACK</button><p>Choose a video. A valid ticket is required to watch it.</p><div class="grid" id="videoGallery"></div></section>
 <section class="page" id="ticketPage">
  <h2>Ticket Login</h2>
  <button class="secondary backButton" onclick="goBack()">← BACK</button>
@@ -321,91 +243,91 @@ footer{background:#141414;text-align:center;padding:25px;margin-top:30px;color:#
 </div>
 
 <template id="imageFileInsertionSlots">
-  <!-- Edit each src filename and data-caption below. Captions appear only in the image galleries. -->
-  <img src="1111A.png" alt="1111A" data-caption="">
-  <img src="1111A.png" alt="Image 02" intombi yomjita eRes u NSFAS awngenanga="">
-  <img src="image3.jpg" alt="Image 03" data-caption="">
-  <img src="image4.jpg" alt="Image 04" data-caption="intombi yomjita eres ">
-  <img src="image5.jpg" alt="Image 05" data-caption="">
-  <img src="image6.jpg" alt="Image 06" data-caption="">
-  <img src="image7.jpg" alt="Image 07" data-caption="">
-  <img src="image8.jpg" alt="Image 08" data-caption="">
-  <img src="image9.jpg" alt="Image 09" data-caption="">
-  <img src="image10.jpg" alt="Image 10" data-caption="">
-  <img src="image11.jpg" alt="Image 11" data-caption="">
-  <img src="image12.jpg" alt="Image 12" data-caption="">
-  <img src="image13.jpg" alt="Image 13" data-caption="">
-  <img src="image14.jpg" alt="Image 14" data-caption="">
-  <img src="image15.jpg" alt="Image 15" data-caption="">
-  <img src="image16.jpg" alt="Image 16" data-caption="">
-  <img src="image17.jpg" alt="Image 17" data-caption="">
-  <img src="image18.jpg" alt="Image 18" data-caption="">
-  <img src="image19.jpg" alt="Image 19" data-caption="">
-  <img src="image20.jpg" alt="Image 20" data-caption="">
-  <img src="image21.jpg" alt="Image 21" data-caption="">
-  <img src="image22.jpg" alt="Image 22" data-caption="">
-  <img src="image23.jpg" alt="Image 23" data-caption="">
-  <img src="image24.jpg" alt="Image 24" data-caption="">
-  <img src="image25.jpg" alt="Image 25" data-caption="">
-  <img src="image26.jpg" alt="Image 26" data-caption="">
-  <img src="image27.jpg" alt="Image 27" data-caption="">
-  <img src="image28.jpg" alt="Image 28" data-caption="">
-  <img src="image29.jpg" alt="Image 29" data-caption="">
-  <img src="image30.jpg" alt="Image 30" data-caption="">
-  <img src="image31.jpg" alt="Image 31" data-caption="">
-  <img src="image32.jpg" alt="Image 32" data-caption="">
-  <img src="image33.jpg" alt="Image 33" data-caption="">
-  <img src="image34.jpg" alt="Image 34" data-caption="">
-  <img src="image35.jpg" alt="Image 35" data-caption="">
-  <img src="image36.jpg" alt="Image 36" data-caption="">
-  <img src="image37.jpg" alt="Image 37" data-caption="">
-  <img src="image38.jpg" alt="Image 38" data-caption="">
-  <img src="image39.jpg" alt="Image 39" data-caption="">
-  <img src="image40.jpg" alt="Image 40" data-caption="">
+  <!-- Edit these 40 src filenames to match the image files in the same folder. -->
+  <img src="1111A.png" alt="1111A" data-caption="Image 01">
+  <img src="1111A.png" alt="Image 02" data-caption="Image 02">
+  <img src="image3.jpg" alt="Image 03" data-caption="Image 03">
+  <img src="image4.jpg" alt="Image 04" data-caption="Image 04">
+  <img src="image5.jpg" alt="Image 05" data-caption="Image 05">
+  <img src="image6.jpg" alt="Image 06" data-caption="Image 06">
+  <img src="image7.jpg" alt="Image 07" data-caption="Image 07">
+  <img src="image8.jpg" alt="Image 08" data-caption="Image 08">
+  <img src="image9.jpg" alt="Image 09" data-caption="Image 09">
+  <img src="image10.jpg" alt="Image 10" data-caption="Image 10">
+  <img src="image11.jpg" alt="Image 11" data-caption="Image 11">
+  <img src="image12.jpg" alt="Image 12" data-caption="Image 12">
+  <img src="image13.jpg" alt="Image 13" data-caption="Image 13">
+  <img src="image14.jpg" alt="Image 14" data-caption="Image 14">
+  <img src="image15.jpg" alt="Image 15" data-caption="Image 15">
+  <img src="image16.jpg" alt="Image 16" data-caption="Image 16">
+  <img src="image17.jpg" alt="Image 17" data-caption="Image 17">
+  <img src="image18.jpg" alt="Image 18" data-caption="Image 18">
+  <img src="image19.jpg" alt="Image 19" data-caption="Image 19">
+  <img src="image20.jpg" alt="Image 20" data-caption="Image 20">
+  <img src="image21.jpg" alt="Image 21" data-caption="Image 21">
+  <img src="image22.jpg" alt="Image 22" data-caption="Image 22">
+  <img src="image23.jpg" alt="Image 23" data-caption="Image 23">
+  <img src="image24.jpg" alt="Image 24" data-caption="Image 24">
+  <img src="image25.jpg" alt="Image 25" data-caption="Image 25">
+  <img src="image26.jpg" alt="Image 26" data-caption="Image 26">
+  <img src="image27.jpg" alt="Image 27" data-caption="Image 27">
+  <img src="image28.jpg" alt="Image 28" data-caption="Image 28">
+  <img src="image29.jpg" alt="Image 29" data-caption="Image 29">
+  <img src="image30.jpg" alt="Image 30" data-caption="Image 30">
+  <img src="image31.jpg" alt="Image 31" data-caption="Image 31">
+  <img src="image32.jpg" alt="Image 32" data-caption="Image 32">
+  <img src="image33.jpg" alt="Image 33" data-caption="Image 33">
+  <img src="image34.jpg" alt="Image 34" data-caption="Image 34">
+  <img src="image35.jpg" alt="Image 35" data-caption="Image 35">
+  <img src="image36.jpg" alt="Image 36" data-caption="Image 36">
+  <img src="image37.jpg" alt="Image 37" data-caption="Image 37">
+  <img src="image38.jpg" alt="Image 38" data-caption="Image 38">
+  <img src="image39.jpg" alt="Image 39" data-caption="Image 39">
+  <img src="image40.jpg" alt="Image 40" data-caption="Image 40">
 </template>
 
 <template id="videoFileInsertionSlots">
-  <!-- Edit each src filename and data-caption below. Captions appear only in the video gallery. -->
-  <video src="VID-20261115-WA0005.mp4" controls preload="metadata" data-caption="Someone Future wife at Res"></video>
-  <video src="video2.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video3.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video4.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video5.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video6.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video7.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video8.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video9.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video10.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video11.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video12.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video13.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video14.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video15.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video16.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video17.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video18.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video19.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video20.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video21.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video22.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video23.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video24.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video25.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video26.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video27.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video28.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video29.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video30.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video31.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video32.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video33.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video34.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video35.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video36.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video37.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video38.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video39.mp4" controls preload="metadata" data-caption=""></video>
-  <video src="video40.mp4" controls preload="metadata" data-caption=""></video>
+  <!-- Edit these 40 src filenames to match the video files in the same folder. -->
+  <video src="video1.mp4" controls preload="metadata" data-caption="Video 01"></video>
+  <video src="video2.mp4" controls preload="metadata" data-caption="Video 02"></video>
+  <video src="video3.mp4" controls preload="metadata" data-caption="Video 03"></video>
+  <video src="video4.mp4" controls preload="metadata" data-caption="Video 04"></video>
+  <video src="video5.mp4" controls preload="metadata" data-caption="Video 05"></video>
+  <video src="video6.mp4" controls preload="metadata" data-caption="Video 06"></video>
+  <video src="video7.mp4" controls preload="metadata" data-caption="Video 07"></video>
+  <video src="video8.mp4" controls preload="metadata" data-caption="Video 08"></video>
+  <video src="video9.mp4" controls preload="metadata" data-caption="Video 09"></video>
+  <video src="video10.mp4" controls preload="metadata" data-caption="Video 10"></video>
+  <video src="video11.mp4" controls preload="metadata" data-caption="Video 11"></video>
+  <video src="video12.mp4" controls preload="metadata" data-caption="Video 12"></video>
+  <video src="video13.mp4" controls preload="metadata" data-caption="Video 13"></video>
+  <video src="video14.mp4" controls preload="metadata" data-caption="Video 14"></video>
+  <video src="video15.mp4" controls preload="metadata" data-caption="Video 15"></video>
+  <video src="video16.mp4" controls preload="metadata" data-caption="Video 16"></video>
+  <video src="video17.mp4" controls preload="metadata" data-caption="Video 17"></video>
+  <video src="video18.mp4" controls preload="metadata" data-caption="Video 18"></video>
+  <video src="video19.mp4" controls preload="metadata" data-caption="Video 19"></video>
+  <video src="video20.mp4" controls preload="metadata" data-caption="Video 20"></video>
+  <video src="video21.mp4" controls preload="metadata" data-caption="Video 21"></video>
+  <video src="video22.mp4" controls preload="metadata" data-caption="Video 22"></video>
+  <video src="video23.mp4" controls preload="metadata" data-caption="Video 23"></video>
+  <video src="video24.mp4" controls preload="metadata" data-caption="Video 24"></video>
+  <video src="video25.mp4" controls preload="metadata" data-caption="Video 25"></video>
+  <video src="video26.mp4" controls preload="metadata" data-caption="Video 26"></video>
+  <video src="video27.mp4" controls preload="metadata" data-caption="Video 27"></video>
+  <video src="video28.mp4" controls preload="metadata" data-caption="Video 28"></video>
+  <video src="video29.mp4" controls preload="metadata" data-caption="Video 29"></video>
+  <video src="video30.mp4" controls preload="metadata" data-caption="Video 30"></video>
+  <video src="video31.mp4" controls preload="metadata" data-caption="Video 31"></video>
+  <video src="video32.mp4" controls preload="metadata" data-caption="Video 32"></video>
+  <video src="video33.mp4" controls preload="metadata" data-caption="Video 33"></video>
+  <video src="video34.mp4" controls preload="metadata" data-caption="Video 34"></video>
+  <video src="video35.mp4" controls preload="metadata" data-caption="Video 35"></video>
+  <video src="video36.mp4" controls preload="metadata" data-caption="Video 36"></video>
+  <video src="video37.mp4" controls preload="metadata" data-caption="Video 37"></video>
+  <video src="video38.mp4" controls preload="metadata" data-caption="Video 38"></video>
+  <video src="video39.mp4" controls preload="metadata" data-caption="Video 39"></video>
+  <video src="video40.mp4" controls preload="metadata" data-caption="Video 40"></video>
 </template>
 
 <script>
@@ -420,17 +342,11 @@ const imageTemplate=document.getElementById("imageFileInsertionSlots");
 const videoTemplate=document.getElementById("videoFileInsertionSlots");
 const IMAGE_SLOTS=Array.from(
  imageTemplate ? imageTemplate.content.querySelectorAll("img") : [],
- (img,index)=>({
-  caption:(img.getAttribute("data-caption") || "").trim() || "Image "+String(index+1).padStart(2,"0"),
-  file:img.getAttribute("src") || ""
- })
+ (img,index)=>({caption:(img.getAttribute("data-caption") || img.getAttribute("title") || img.alt || ("Image "+String(index+1).padStart(2,"0"))).trim() || ("Image "+String(index+1).padStart(2,"0")),file:img.getAttribute("src") || ""})
 );
 const VIDEO_SLOTS=Array.from(
  videoTemplate ? videoTemplate.content.querySelectorAll("video") : [],
- (video,index)=>({
-  caption:(video.getAttribute("data-caption") || "").trim() || "Video "+String(index+1).padStart(2,"0"),
-  file:video.getAttribute("src") || ""
- })
+ (video,index)=>({caption:video.getAttribute("data-caption") || video.getAttribute("title") || ("Video "+String(index+1).padStart(2,"0")),file:video.getAttribute("src") || ""})
 );
 
 /* =====================================================
@@ -445,7 +361,7 @@ const VIDEO_SLOTS=Array.from(
 ===================================================== */
 
 const ticketCodes = [
-  {ticketCode:"1041531046", name:"Siyabonga", age:"22", gender:"Male", cellphone:"0763567455", expiryDate:"2026-12-21T18:10"},
+  {ticketCode:"1041531046", name:"Siyabonga", age:"22", gender:"Male", cellphone:"0763567455", expiryDate:"2026-12-22T15:10"},
   {ticketCode:"1083651970", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
   {ticketCode:"1104906255", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
   {ticketCode:"1106456634", name:"", age:"", gender:"", cellphone:"", expiryDate:"2027-12-31T23:59"},
@@ -899,6 +815,15 @@ function go(id){
   document.getElementById("ageGate").classList.add("show");
   return;
  }
+
+ if(id==="videos" && !membershipValid(activeMember)){
+  pendingVideoAccess=true;
+  document.getElementById("popupTicketInput").value="";
+  document.getElementById("popupTicketMessage").textContent="";
+  document.getElementById("ticketPopup").classList.add("show");
+  return;
+ }
+
  if(id!==currentPageId)pageHistory.push(currentPageId);
  showPage(id);
 }
@@ -908,6 +833,7 @@ function go(id){
 ===================================================== */
 
 let activeMember=null;
+let pendingVideoAccess=false;
 
 function findTicket(code){
  return ticketCodes.find(v=>v.ticketCode===String(code).trim());
@@ -943,13 +869,20 @@ function loginTicket(inputId,messageId){
   return;
  }
 
+ const openVideosAfterLogin=pendingVideoAccess;
  activeMember=v;
+ pendingVideoAccess=false;
  message.textContent="Ticket accepted. Welcome to ELAW​INI.";
  message.className="success";
  showMemberDetails();
  closeTicket();
 
  document.querySelectorAll(".media").forEach(card=>card.classList.add("unlocked"));
+
+ if(openVideosAfterLogin){
+  if(currentPageId!=="videos")pageHistory.push(currentPageId);
+  showPage("videos");
+ }
 }
 
 function showMemberDetails(){
@@ -974,6 +907,7 @@ function escapeHTML(value){
 }
 
 function closeTicket(){
+ pendingVideoAccess=false;
  document.getElementById("ticketPopup").classList.remove("show");
 }
 
